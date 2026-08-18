@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - MOD Conceptos básicos de mantenimiento y gestión de la calidad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 200px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo: Conceptos básicos de mantenimiento y gestión de la calidad</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Definiciones de gestión, calidad, SGC, activos, indicadores, normas (ISO, API, IRAM), auditoría y triada de mantenimiento.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Análisis de fallas, causa raíz, riesgos, desperdicios Lean, consecuencias y criticidad.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Implementación ISO, toma de decisiones en fallas, aplicación de 5S, historia del RCM y gestión visual.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Procedimiento AMEF, Ensayos NDT, fases de TPM, pasos de ACR, rutinas de limpieza y metrología.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            Object.values(audioFiles).forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function limpiarPuntuacionFinal(txt) {
+            return txt.replace(/[;,.]+\s*$/, '').trim();
+        }
+
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: 'Fundamentos Organizacionales',
+                    title: 'Conceptos de Gestión y Calidad',
+                    instruction: 'Definí con tus palabras la relación entre gestión y calidad basándote en la RAE.',
+                    tutor: 'Mirá las definiciones sobre hacer actividades para lograr un deseo.',
+                    explanation: 'La gestión es la <strong>acción</strong> de hacer, mientras la calidad es el <strong>conjunto</strong> de <strong>cualidades</strong> de un producto.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['accion', 'conjunt', 'cualidad', 'gesti', 'hacer', 'mientras', 'calidad', 'product', 'rae', 'relac'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'Estructura de Sistemas',
+                    title: 'Componentes del SGC',
+                    instruction: 'Describí los elementos que integran un Sistema de Gestión de la Calidad.',
+                    tutor: 'Pensá desde la organización del personal hasta la hoja de ruta para lograr objetivos.',
+                    explanation: 'El SGC une la <strong>jerarquía</strong> organizacional con la <strong>planificación</strong> estratégica para controlar los <strong>procesos</strong> operativos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['jerarqui', 'planificac', 'proces', 'sgc', 'une', 'organizacional', 'estrategic', 'controlar', 'operativ', 'integran'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Normalización Técnica',
+                    title: 'Organismos Emisores',
+                    instruction: 'Marcá las instituciones que emiten normas técnicas mencionadas en el texto.',
+                    items: [
+                        { text: 'ISO', correct: true },
+                        { text: 'API', correct: true },
+                        { text: 'IRAM', correct: true },
+                        { text: 'RAE', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Busca las organizaciones internacionales y la nacional de Argentina.',
+                    explanation: 'Las <strong>normas</strong> de <strong>ISO</strong>, <strong>API</strong> e <strong>IRAM</strong> garantizan que los servicios cumplan su objetivo técnico.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Administración de Capital',
+                    title: 'Gestión de Activos Físicos',
+                    instruction: 'Explicá qué es un activo y cuál es la meta de gestionarlo según la ISO 55000.',
+                    tutor: 'Considerá que el valor puede ser tangible o intangible.',
+                    explanation: 'Un activo tiene <strong>valor</strong> para la empresa y se gestiona para obtener el máximo <strong>beneficio</strong> en su <strong>ciclo</strong>.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['valor', 'cicl', 'benefici', 'activ', 'tien', 'empres', 'gestion', 'obtener', 'maxim', 'iso'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Medición de Resultados',
+                    title: 'Eficacia vs Eficiencia',
+                    instruction: 'Completar la frase<br><br>Según la ISO 9000, la ________ es alcanzar los resultados planificados, mientras que la ________ optimiza el uso de recursos.',
+                    blanks: ['Eficacia', 'Eficiencia'],
+                    tutor: 'Diferenciá entre cumplir el objetivo y gastar menos para lograrlo.',
+                    explanation: 'Lograr <strong>eficacia</strong> asegura resultados, mientras la <strong>eficiencia</strong> cuida los <strong>recursos</strong> y <strong>tiempos</strong> empleados.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Control de Procesos',
+                    title: 'Tipos de Auditoría',
+                    instruction: 'Diferenciá los tipos de auditorías de calidad según quién las realiza.',
+                    tutor: 'Una sirve para mejora interna y la otra para certificar ante terceros.',
+                    explanation: 'La auditoría interna es una <strong>verificación</strong> de mejora, y la externa <strong>independiente</strong> busca la <strong>conformidad</strong> normativa.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['verificac', 'independient', 'conformid', 'auditori', 'intern', 'mejora', 'extern', 'busc', 'normativ', 'tip'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Parámetros de Control',
+                    title: 'Triada de la Gestión de Mantenimiento',
+                    instruction: 'Seleccioná los tres elementos centrales para evaluar la gestión de mantenimiento.',
+                    items: [
+                        { text: 'Confiabilidad', correct: true },
+                        { text: 'Disponibilidad', correct: true },
+                        { text: 'Mantenibilidad', correct: true },
+                        { text: 'Rentabilidad', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Son los conceptos que suelen confundirse pero que generan cultura de mantenimiento.',
+                    explanation: 'La <strong>confiabilidad</strong>, <strong>disponibilidad</strong> y <strong>mantenibilidad</strong> son ejes para medir el desempeño del <strong>mantenimiento</strong> industrial.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Metodologías de Orden',
+                    title: 'Las 5 “S” Japonesas',
+                    instruction: 'Mencioná el origen y el objetivo de esta práctica de calidad.',
+                    tutor: 'Recordá la empresa automotriz donde se ideó en 1960.',
+                    explanation: 'Nacida en <strong>Toyota</strong>, busca un <strong>entorno</strong> organizado para elevar la <strong>productividad</strong> y el orden permanente.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['toyot', 'entorn', 'productivid', 'nacid', 'busc', 'organizad', 'elevar', 'ord', 'permanent', 'japones'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Filosofías Lean',
+                    title: 'Lean y Six Sigma',
+                    instruction: 'Marca afirmaciones correctas',
+                    items: [
+                        { text: 'Six Sigma se basa esencialmente en datos para optimizar procesos.', color: 'green' },
+                        { text: 'Lean busca aumentar los inventarios para evitar esperas.', color: 'red' },
+                        { text: 'El desperdicio o "muda" es aquello por lo que el cliente no quiere pagar.', color: 'green' },
+                        { text: 'Lean-Six Sigma ignora los requerimientos del cliente.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Lean elimina desperdicios y Six Sigma reduce la variación mediante datos.',
+                    explanation: '<strong>Lean</strong> elimina el <strong>desperdicio</strong> operativo y <strong>Six Sigma</strong> optimiza procesos mediante el análisis de <strong>datos</strong>.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Clasificación del Mantenimiento',
+                    title: 'Predictivo y Preventivo',
+                    instruction: 'Relacioná el mantenimiento predictivo con las variables físicas que utiliza.',
+                    tutor: 'Uno usa tecnología para monitorear y el otro es por calendario.',
+                    explanation: 'El mantenimiento preventivo es <strong>sistemático</strong> sin <strong>síntomas</strong>, mientras el predictivo monitorea <strong>variables</strong> físicas constantes.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['variabl', 'sintom', 'sistematic', 'mantenimient', 'preventiv', 'sin', 'mientras', 'predictiv', 'monitore', 'fisic'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: 'Diagnóstico de Fallas',
+                    title: 'Causa Raíz vs. Síntomas',
+                    instruction: 'Analizá por qué el MCC insiste en identificar eventos causales y no solo síntomas.',
+                    tutor: 'Pensá en qué pasa si solo "curás" lo que se ve pero no lo que lo origina.',
+                    explanation: 'Un buen <strong>diagnóstico</strong> de la causa <strong>raíz</strong> permite <strong>prevenir</strong> que la falla funcional se repita.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['prevenir', 'diagnostic', 'raiz', 'buen', 'caus', 'permit', 'fall', 'funcional', 'repit', 'mcc'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'Impacto Operativo',
+                    title: 'Clasificación de Consecuencias',
+                    instruction: 'Interpretá cómo el MCC agrupa las consecuencias de las fallas.',
+                    tutor: 'Buscá los cuatro grupos principales de impacto',
+                    explanation: 'Las fallas se dividen en consecuencias <strong>ocultas</strong>, de <strong>seguridad</strong>/ambiente, <strong>operacionales</strong> y no operacionales.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['ocult', 'segurid', 'operacional', 'fall', 'dividen', 'consecuenc', 'ambient', 'no', 'agrup', 'impact'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Evaluación de Riesgos',
+                    title: 'Categorías de Criticidad',
+                    instruction: 'Clasificá los niveles de gravedad de los fallos según el estudio de Pareto.',
+                    items: [
+                        { text: 'Crítico', correct: true },
+                        { text: 'Importante', correct: true },
+                        { text: 'Tolerable', correct: true },
+                        { text: 'Inexistente', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Enfocate en las tres categorías que definen si se para la planta o no.',
+                    explanation: 'Categorizar fallos en <strong>crítico</strong>, <strong>importante</strong> o <strong>tolerable</strong> permite priorizar la <strong>seguridad</strong>.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Gestión de Riesgos',
+                    title: 'El Riesgo según API 580',
+                    instruction: 'Opiná sobre la fórmula del riesgo (R= F x C) y sus componentes.',
+                    tutor: 'Considerá que el riesgo no es solo "qué pasa", sino "qué tan seguido pasa".',
+                    explanation: 'El riesgo es el producto de la <strong>frecuencia</strong> (o <strong>probabilidad</strong>) por la <strong>consecuencia</strong> del evento.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['probabilid', 'frecuenc', 'consecuenc', 'riesg', 'product', 'event', 'formul', 'api', '580', 'component'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Herramientas de Confiabilidad',
+                    title: 'El Número de Prioridad de Riesgo (RPN)',
+                    instruction: 'Completar la frase<br><br>El RPN en el AMEF es el producto de multiplicar la ________, la ________ y la detectabilidad.',
+                    blanks: ['Severidad', 'Ocurrencia'],
+                    tutor: 'Es un valor entre 1 y 1000 que indica qué falla atacar primero.',
+                    explanation: 'Un alto valor de <strong>severidad</strong> y <strong>ocurrencia</strong> dispara el <strong>RPN</strong>, exigiendo acciones de mejora.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Eficiencia en Procesos',
+                    title: 'El Concepto de Valor Agregado',
+                    instruction: 'Cuestioná qué actividades se consideran "desperdicio" o NVA en un proceso.',
+                    tutor: 'Aplicá las tres condiciones: el cliente paga, transforma el producto y sale bien de entrada.',
+                    explanation: 'Las tareas que no <strong>transforman</strong> ni aportan <strong>valor</strong> por el que se quiera <strong>pagar</strong> son desperdicios.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['pagar', 'transforman', 'valor', 'tar', 'aportan', 'quier', 'desperdici', 'activid', 'proces', 'nva'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Factores de Mantenibilidad',
+                    title: 'Mantenibilidad Extrínseca',
+                    instruction: 'Identificá qué elementos dependen exclusivamente de la gestión del mantenimiento.',
+                    items: [
+                        { text: 'Logística', correct: true },
+                        { text: 'Accesibilidad', correct: false },
+                        { text: 'Organización de tareas', correct: true },
+                        { text: 'Diseño de instalación', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Separá lo que es diseño de la máquina de lo que es gestión del equipo humano.',
+                    explanation: 'La <strong>logística</strong> y la <strong>organización</strong> son factores extrínsecos claves para la <strong>mantenibilidad</strong>.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Tipología de Fallos',
+                    title: 'Fallo Funcional vs. Técnico',
+                    instruction: 'Contrastá el impacto de un fallo funcional frente a uno técnico.',
+                    tutor: 'Uno detiene la función principal; el otro es solo una anomalía parcial.',
+                    explanation: 'El fallo técnico es un funcionamiento <strong>anormal</strong> que causa <strong>degradación</strong> y puede detener el <strong>sistema</strong>.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['sistem', 'anormal', 'degradac', 'fall', 'tecnic', 'funcionamient', 'caus', 'pued', 'detener', 'impact'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Productividad Total',
+                    title: 'Las Seis Grandes Pérdidas',
+                    instruction: 'Marca afirmaciones correctas',
+                    items: [
+                        { text: 'Las averías menores no afectan la efectividad del equipo.', color: 'red' },
+                        { text: 'La velocidad de operación reducida es una pérdida productiva.', color: 'green' },
+                        { text: 'Los defectos en el proceso obligan a reprocesar productos.', color: 'green' },
+                        { text: 'El TPM solo se ocupa de los fallos catastróficos.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Identificar pérdidas es el primer paso para eliminarlas mediante el trabajo en equipo.',
+                    explanation: 'La <strong>velocidad</strong> reducida y los <strong>defectos</strong> generan <strong>pérdidas</strong> que el TPM busca eliminar.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Normas de Inspección',
+                    title: 'Peligro y Riesgo',
+                    instruction: 'Distinguí por qué un peligro no es lo mismo que un riesgo.',
+                    tutor: 'Uno es una amenaza latente; el otro es la medida del daño posible.',
+                    explanation: 'El peligro es una <strong>situación</strong> de <strong>amenaza</strong>, mientras el riesgo mide la <strong>magnitud</strong> del daño.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['situac', 'amenaz', 'magnitud', 'peligr', 'mientras', 'riesg', 'mid', 'dan', 'mism', 'distingui'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: 'Camino a la Excelencia',
+                    title: 'Certificación ISO 9001',
+                    instruction: 'Imaginate que sos el Director; detallá qué necesitás para iniciar el proyecto de certificación.',
+                    tutor: 'Empezá por la consultoría y el firme deseo de la dirección.',
+                    explanation: 'Certificar requiere el <strong>compromiso</strong> directivo y definir el <strong>alcance</strong> de la <strong>implementación</strong>.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['compromis', 'implementac', 'alcanc', 'certificar', 'requier', 'directiv', 'definir', 'iso', '9001', 'proyect'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Reacción ante Fallas',
+                    title: 'Fallo Crítico en Planta',
+                    instruction: 'Marca afirmaciones correctas',
+                    items: [
+                        { text: 'Si el fallo afecta la seguridad, se clasifica como crítico.', color: 'green' },
+                        { text: 'Un fallo crítico puede ignorarse si el repuesto es barato.', color: 'red' },
+                        { text: 'La parada de planta es una condición de fallo crítico.', color: 'green' },
+                        { text: 'Los fallos secundarios no se suman al costo de reparación.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'La seguridad y la producción son prioridades máximas en la criticidad.',
+                    explanation: 'Un fallo <strong>crítico</strong> afecta la <strong>seguridad</strong> o la <strong>planta</strong>, por lo que su prevención es vital.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Orden en el Taller',
+                    title: 'Aplicación de Seiri (1° S)',
+                    instruction: 'Organizá un escritorio desordenado usando la técnica de clasificación y descarte.',
+                    tutor: 'Responde qué guardar, qué reparar y qué vender.',
+                    explanation: 'Se deben <strong>separar</strong> objetos <strong>necesarios</strong> y <strong>tirar</strong> lo inútil para trabajar mejor.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['separar', 'necesari', 'tirar', 'deb', 'objet', 'inutil', 'trabajar', 'mej', 'seiri', 'clasificac'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Auditoría en Acción',
+                    title: 'Auditorías Externas',
+                    instruction: 'Reconocé quiénes tienen permitido realizar auditorías de segunda y tercera parte.',
+                    items: [
+                        { text: 'Clientes', correct: true },
+                        { text: 'Entes independientes', correct: true },
+                        { text: 'Operadores del área', correct: false },
+                        { text: 'Gerencia interna', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Buscá quiénes tienen un interés externo o brindan certificados oficiales.',
+                    explanation: 'Los <strong>clientes</strong> y entes <strong>independientes</strong> aseguran la <strong>conformidad</strong> externa de los procesos.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Evolución del Mantenimiento',
+                    title: 'RCM en la Aviación',
+                    instruction: 'Relatá en una oración cómo el RCM ayudó a United Airlines en los años 60.',
+                    tutor: 'Considerá la tasa de accidentes antes y después del informe MSG3.',
+                    explanation: 'El RCM bajó los <strong>accidentes</strong> aéreos, mejorando las <strong>estadísticas</strong> de <strong>confiabilidad</strong> mundial.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['accident', 'estadistic', 'confiabilid', 'rcm', 'baj', 'aere', 'mejorand', 'mundial', 'united', 'airlin'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Gran Mantenimiento',
+                    title: 'El Overhaul (Cero Horas)',
+                    instruction: 'Marca afirmaciones correctas',
+                    items: [
+                        { text: 'El Overhaul deja el equipo como si fuera nuevo.', color: 'green' },
+                        { text: 'Se hace solo cuando la máquina ya se rompió.', color: 'red' },
+                        { text: 'El objetivo es asegurar un tiempo de buen funcionamiento.', color: 'green' },
+                        { text: 'No se sustituyen elementos sometidos a desgaste.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Se busca restaurar la fiabilidad a intervalos programados.',
+                    explanation: 'El <strong>Overhaul</strong> devuelve la <strong>fiabilidad</strong> dejando el equipo <strong>nuevo</strong> para producir.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Control Visual',
+                    title: 'Tarjetas Rojas en 4° S',
+                    instruction: 'Gestioná visualmente una zona sucia usando la técnica de tarjetas de colores.',
+                    tutor: 'Recordá cómo reacciona el trabajador cuando ve una tarjeta roja en su área.',
+                    explanation: 'El uso <strong>visual</strong> de <strong>tarjetas</strong> rojas señala zonas para <strong>mejorar</strong> rápidamente el orden.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['mejorar', 'visual', 'tarjet', 'us', 'roj', 'senal', 'zon', 'rapidament', 'ord', 'gestion'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Monitoreo Predictivo',
+                    title: 'Selección de Variables',
+                    instruction: 'Marcá las variables físicas indicativas de problemas técnicos en un motor.',
+                    items: [
+                        { text: 'Temperatura', correct: true },
+                        { text: 'Vibración', correct: true },
+                        { text: 'Color de la carcasa', correct: false },
+                        { text: 'Consumo de energía', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Elegí parámetros que requieran tecnología avanzada para medirse.',
+                    explanation: 'Medir <strong>temperatura</strong>, <strong>vibración</strong> y energía permite detectar <strong>problemas</strong> sin desarmar.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Resolución de Crisis',
+                    title: 'Aplicación de ACR',
+                    instruction: 'Solucioná una falla recurrente explicando por qué no basta con el arreglo inmediato.',
+                    tutor: 'El ACR debe ser reiterativo para llegar al fondo del asunto.',
+                    explanation: 'Sin hallar la <strong>raíz</strong>, la <strong>recurrencia</strong> sigue; la ACR tiene esencia <strong>preventiva</strong>.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['recurrenc', 'raiz', 'preventiv', 'sin', 'hallar', 'sigu', 'acr', 'tien', 'esenci', 'falla'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Valor de Empresa',
+                    title: 'Gestión de Activos',
+                    instruction: 'Marca afirmaciones correctas',
+                    items: [
+                        { text: 'Una maquinaria es un activo tangible de valor.', color: 'green' },
+                        { text: 'La propiedad intelectual no se considera un activo.', color: 'red' },
+                        { text: 'El valor de un activo puede ser financiero o no financiero.', color: 'green' },
+                        { text: 'Los edificios no entran en la gestión de activos fijos.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El activo es un bien con valor real o potencial para la organización.',
+                    explanation: 'Los <strong>activos</strong> incluyen equipos <strong>tangibles</strong> y conceptos de <strong>valor</strong> como propiedad intelectual.'
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: 'Taller de Confiabilidad',
+                    title: 'Pasos del AMEF',
+                    instruction: 'Ordená secuencialmente cómo realizarías un análisis AMEF.',
+                    items: [
+                        { text: 'Mapa de proceso', correct: true },
+                        { text: 'Formar equipo', correct: true },
+                        { text: 'Determinar fallas', correct: true },
+                        { text: 'Calcular RPN', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Empezá por lo visual y terminá en la toma de decisiones con números.',
+                    explanation: 'El <strong>equipo</strong> usa el <strong>mapa</strong> para hallar <strong>fallas</strong> y priorizar mediante el <strong>RPN</strong>.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Ensayos No Destructivos',
+                    title: 'Líquidos Penetrantes',
+                    instruction: 'Ejecutá mentalmente el ensayo por líquidos penetrantes.',
+                    tutor: 'Seguí el orden: aplicación, remoción de exceso y revelado.',
+                    explanation: 'Aplicar <strong>penetrante</strong> y luego <strong>revelador</strong> permite ver <strong>discontinuidades</strong> sin dañar la pieza.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['penetrant', 'revelad', 'discontinuid', 'aplicar', 'lueg', 'permit', 'ver', 'sin', 'danar', 'piez'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Mantenimiento Autónomo',
+                    title: 'Implementación de TPM',
+                    instruction: 'Completar la frase<br><br>La Fase 1 del TPM consiste en el ________ inicial, mientras la Fase 3 prepara los ________ de lubricación.',
+                    blanks: ['Aseo', 'Procedimientos'],
+                    tutor: 'El objetivo es dejar todo visible y estandarizado para el operario.',
+                    explanation: 'El <strong>aseo</strong> inicial detecta fugas y los <strong>procedimientos</strong> estandarizan la <strong>limpieza</strong> técnica.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Integridad Mecánica',
+                    title: 'Plan de IBR',
+                    instruction: 'Marca afirmaciones correctas',
+                    items: [
+                        { text: 'El IBR estima probabilidad y consecuencia de falla.', color: 'green' },
+                        { text: 'El comportamiento histórico es irrelevante para el IBR.', color: 'red' },
+                        { text: 'Se busca una confiabilidad costo-efectivo.', color: 'green' },
+                        { text: 'Las políticas gerenciales no afectan el riesgo.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El objetivo es mitigar mecanismos de deterioro de forma óptima.',
+                    explanation: 'El <strong>IBR</strong> usa el <strong>histórico</strong> para estimar la <strong>probabilidad</strong> y planificar inspecciones.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Hábito Operativo',
+                    title: 'Ejecución de Seiso (3° S)',
+                    instruction: 'Hacé un plan de limpieza asignando responsabilidades en tu zona.',
+                    tutor: 'Recordá que no debe quedar ninguna parte de la empresa sin asignar.',
+                    explanation: 'Se debe <strong>asignar</strong> cada zona con <strong>responsabilidad</strong> y limpiar los <strong>utensilios</strong> usados.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['asignar', 'responsabilid', 'utensili', 'deb', 'cad', 'zon', 'limpiar', 'usad', 'seiso', 'limpiez'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Gestión Documental',
+                    title: 'Requerimientos ISO 9001',
+                    instruction: 'Documentá los procesos mínimos que exige la norma para certificar.',
+                    items: [
+                        { text: 'Acciones correctivas', correct: true },
+                        { text: 'Auditorías internas', correct: true },
+                        { text: 'Registros de calidad', correct: true },
+                        { text: 'Listas de precios', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Buscá los procedimientos vinculados al control escrito y la mejora.',
+                    explanation: '<strong>Documentar</strong> procesos y capacitar es base para las <strong>auditorías</strong> de calidad exitosas.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Metodología de Análisis',
+                    title: 'Inicio del ACR',
+                    instruction: 'Iniciá un análisis de causa raíz detallando los primeros dos pasos técnicos.',
+                    tutor: 'Definí el problema con hechos y usá una línea cronológica.',
+                    explanation: 'Describir los <strong>hechos</strong> y ordenar la <strong>evidencia</strong> en el <strong>tiempo</strong> revela la falla.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['hech', 'evidenc', 'tiemp', 'describir', 'ordenar', 'revel', 'fall', 'iniciar', 'analis', 'acr'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Ingeniería de Procesos',
+                    title: 'Mapa de Operaciones',
+                    instruction: 'Marca afirmaciones correctas',
+                    items: [
+                        { text: 'El cursograma sinóptico representa gráficamente el proceso.', color: 'green' },
+                        { text: 'El mapa de proceso es opcional en el AMEF.', color: 'red' },
+                        { text: 'Sirve para identificar los pasos críticos de la operación.', color: 'green' },
+                        { text: 'Solo se documentan las tareas que hace el gerente.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Es vital representar gráficamente las operaciones para analizarlas.',
+                    explanation: 'El <strong>mapa</strong> de <strong>operaciones</strong> es una <strong>representación</strong> gráfica esencial para el análisis.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Control de Activos',
+                    title: 'Metrología de Espesores',
+                    instruction: 'Controlá los espesores de un tanque explicando su importancia técnica.',
+                    tutor: 'Pensá en cómo esto previene la pérdida de contención.',
+                    explanation: 'Controlar el <strong>recubrimiento</strong> y los <strong>niveles</strong> de <strong>llenado</strong> asegura la integridad del activo.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['recubrimient', 'nivel', 'llenad', 'controlar', 'asegur', 'integridad', 'activ', 'tanqu', 'importanc', 'espesor'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Roles en TPM',
+                    title: 'Mantenimiento de 1° Nivel',
+                    instruction: 'Asigná las tareas que corresponden legalmente al operador de producción.',
+                    items: [
+                        { text: 'Limpieza', correct: true },
+                        { text: 'Ajustes sencillos', correct: true },
+                        { text: 'Vigilancia de parámetros', correct: true },
+                        { text: 'Desmontajes complejos', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El operador hace lo sencillo; lo complejo queda para el técnico integrado.',
+                    explanation: 'El <strong>operador</strong> realiza <strong>ajustes</strong> y <strong>limpieza</strong>, integrándose a la cultura de mantenimiento.'
+                }
+            ]
+        };
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque de repaso.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${limpiarPuntuacionFinal(b)}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                trafficAns = {};
+                data.items.forEach((item, i) => {
+                    const textoLimpio = limpiarPuntuacionFinal(item.text);
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${textoLimpio}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    const textoLimpio = limpiarPuntuacionFinal(item.text);
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${textoLimpio}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                let usedAnswers = [];
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(limpiarPuntuacionFinal(ans.trim()));
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(limpiarPuntuacionFinal(inp.dataset.ans.trim()));
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisa tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>Sigamos adelante para aprender juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
